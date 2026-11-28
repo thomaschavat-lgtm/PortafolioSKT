@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>R.E.I.S // Thomas Daniel Zabala — Fotografía & Diseño Visual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #090a0d;
+      --glass: rgba(10, 12, 16, 0.72);
+      --glass-strong: rgba(8, 10, 14, 0.86);
+      --border: rgba(255, 255, 255, 0.14);
+      --border-accent: rgba(255, 118, 64, 0.45);
+      --text-main: #f2f2f0;
+      --text-muted: #a6abb5;
+      --accent: #ff6b3d;
+      --accent-blue: #4ea8de;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* FONDO COMPLETO DINÁMICO (POR DEFECTO: ATARDECER AZULADO) */
+    .fullscreen-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      background-image: url('assets/images/portafolio/7e45b106-ef05-4881-b52b-f300e0d54d21-copied-media~2.jpg');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      transition: background-image 0.7s ease-in-out, transform 12s ease-out;
+      transform: scale(1.02);
+    }
+
+    /* VIÑETA CINEMATOGRÁFICA PARA LEGIBILIDAD */
+    .bg-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(9, 12, 18, 0.25) 0%, rgba(6, 8, 12, 0.78) 100%),
+        linear-gradient(180deg, rgba(6, 8, 12, 0.55) 0%, rgba(6, 8, 12, 0.35) 45%, rgba(6, 8, 12, 0.92) 100%);
+      pointer-events: none;
+    }
+
+    /* TEXTURA DE GRANO ANALÓGICO SUTIL */
+    .film-grain {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      opacity: 0.045;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* NAVEGACIÓN SUPERIOR */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background: rgba(8, 10, 14, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-family: 'Space Mono', monospace;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      font-size: 1rem;
+      color: var(--text-main);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .brand span {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+    }
+
+    /* HERO A PANTALLA COMPLETA */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 7rem 5% 2.5rem;
+    }
+
+    .hero-content {
+      max-width: 780px;
+      margin-top: auto;
+      margin-bottom: auto;
+    }
+
+    .tag-line {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+      display: inline-block;
+      padding: 0.3rem 0.75rem;
+      background: rgba(10, 12, 16, 0.65);
+      border: 1px solid var(--border-accent);
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      font-size: clamp(2.6rem, 6vw, 5.2rem);
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.2rem;
+      text-shadow: 0 6px 30px rgba(0, 0, 0, 0.65);
+    }
+
+    .hero-desc {
+      font-size: clamp(1rem, 1.5vw, 1.18rem);
+      color: #dfe3ec;
+      max-width: 600px;
+      margin-bottom: 2rem;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.85rem 1.5rem;
+      border-radius: 4px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #090a0d;
+      font-weight: 700;
+      border: 1px solid var(--accent);
+    }
+
+    .btn-primary:hover {
+      background: #ff8259;
+      transform: translateY(-2px);
+    }
+
+    .btn-ghost {
+      background: rgba(10, 12, 16, 0.65);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--text-main);
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* SELECTOR DE FONDOS HORIZONTALES */
+    .bg-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 1.2rem;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      border-radius: 6px;
+    }
+
+    .bg-switcher-label {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .bg-thumbs {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .bg-thumb {
+      width: 64px;
+      height: 38px;
+      border-radius: 3px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      opacity: 0.65;
+      transition: all 0.2s;
+      padding: 0;
+      background: #000;
+    }
+
+    .bg-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bg-thumb:hover,
+    .bg-thumb.active {
+      opacity: 1;
+      border-color: var(--accent);
+      transform: scale(1.06);
+    }
+
+    /* SECCIÓN DE ARCHIVO Y GALERÍA */
+    .section {
+      padding: 5rem 5%;
+    }
+
+    .panel {
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-radius: 8px;
+      padding: 2.5rem;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1.5rem;
+      margin-bottom: 2.2rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      letter-spacing: -0.02em;
+    }
+
+    .section-header p {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    /* FILTROS POR CLASE */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .filter-btn {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      padding: 0.55rem 1rem;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      color: var(--text-main);
+      border-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #090a0d;
+      font-weight: 700;
+      border-color: var(--accent);
+    }
+
+    /* CUADRÍCULA MASONRY ADAPTATIVA */
+    .gallery-grid {
+      columns: 4 250px;
+      column-gap: 1.25rem;
+    }
+
+    .card {
+      break-inside: avoid;
+      margin-bottom: 1.25rem;
+      background: rgba(12, 14, 19, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .card.hidden {
+      display: none;
+    }
+
+    .card-img-wrap {
+      position: relative;
+      overflow: hidden;
+      background: #050608;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .card:hover .card-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 0.65rem;
+      left: 0.65rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 0.25rem 0.55rem;
+      border-radius: 3px;
+      background: rgba(8, 10, 14, 0.82);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+    }
+
+    .badge-foto {
+      color: var(--accent-blue);
+      border-color: rgba(78, 168, 222, 0.4);
+    }
+
+    .badge-diseno {
+      color: var(--accent);
+      border-color: rgba(255, 107, 61, 0.4);
+    }
+
+    .card-info {
+      padding: 0.9rem 1rem;
+    }
+
+    .card-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .card-meta {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    /* BANNER HORIZONTAL INTERMEDIO */
+    .horizon-break {
+      height: 52vh;
+      margin: 0 5%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background-image: url('assets/images/portafolio/ca788df3-ea43-4b48-9d56-53f098ed98f5-copied-media~2.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding: 2rem;
+      overflow: hidden;
+    }
+
+    .horizon-break::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, rgba(8, 10, 14, 0.88) 0%, rgba(8, 10, 14, 0.15) 100%);
+    }
+
+    .horizon-caption {
+      position: relative;
+      z-index: 1;
+      max-width: 580px;
+    }
+
+    .horizon-caption span {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .horizon-caption h3 {
+      font-size: 1.5rem;
+      margin-top: 0.3rem;
+    }
+
+    /* MANIFIESTO / PERFIL */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .about-portrait {
+      width: 100%;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .about-text h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .about-text p {
+      color: #d5d9e2;
+      margin-bottom: 1rem;
+    }
+
+    .specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.25rem;
+    }
+
+    .spec-pill {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem;
+      padding: 0.4rem 0.75rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      color: var(--text-muted);
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 2.5rem 5%;
+      text-align: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--glass-strong);
+      border-top: 1px solid var(--border);
+    }
+
+    /* MODAL LIGHTBOX */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(5, 6, 9, 0.94);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 92vw;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+    }
+
+    .lightbox-caption {
+      text-align: center;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.85rem;
+    }
+
+    .lightbox-close {
+      position: fixed;
+      top: 1.5rem;
+      right: 2rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 1.1rem;
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      padding: 0.45rem 0.9rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .panel {
+        padding: 1.5rem;
+      }
+      .horizon-break {
+        background-attachment: scroll;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FONDO COMPLETO (INICIA CON EL ATARDECER AZULADO) -->
+  <div class="fullscreen-bg" id="fullscreenBg"></div>
+  <div class="bg-vignette"></div>
+  <div class="film-grain"></div>
+
+  <header>
+    <a href="#inicio" class="brand"><span></span>R.E.I.S // ARCHIVO</a>
+    <nav>
+      <a href="#archivo">Obras (36)</a>
+      <a href="#manifiesto">Manifiesto</a>
+    </nav>
+  </header>
+
+  <!-- PORTADA FULL-SCREEN -->
+  <section class="hero" id="inicio">
+    <div class="hero-content">
+      <span class="tag-line">Thomas Daniel Zabala · Girardot, CO</span>
+      
+
+      <h1>SKTZ.RK_<a style="color: #ff6b3d;" href="https://www.instagram.com/sktz_rk.ms/?hl=es">MS</a></h1>
+
+      <p class="hero-desc">
+        Archivo visual de fotografía analógica/digital y diseño gráfico editorial. Grano, luces nocturnas, estética urbana imperfecta e identidad punk.
+      </p>
+      <div class="hero-actions">
+        <a href="#archivo" class="btn btn-primary">Explorar Archivo (36)</a>
+        <a href="#manifiesto" class="btn btn-ghost">Sobre el Proyecto</a>
+      </div>
+    </div>
+
+    <!-- SELECTOR DE FONDOS HORIZONTALES COMPLETOS -->
+    <div class="bg-switcher">
+      <span class="bg-switcher-label">Fondo completo (Tomas horizontales):</span>
+      <div class="bg-thumbs" id="bgThumbs">
+        <button class="bg-thumb active" data-bg="assets/images/portafolio/7e45b106-ef05-4881-b52b-f300e0d54d21-copied-media~2.jpg" title="Atardecer Azulado (Principal)">
+          <img src="assets/images/portafolio/7e45b106-ef05-4881-b52b-f300e0d54d21-copied-media~2.jpg" alt="Atardecer azulado">
+        </button>
+        <button class="bg-thumb" data-bg="assets/images/portafolio/ca788df3-ea43-4b48-9d56-53f098ed98f5-copied-media~2.jpg" title="Crepúsculo Dorado">
+          <img src="assets/images/portafolio/ca788df3-ea43-4b48-9d56-53f098ed98f5-copied-media~2.jpg" alt="Crepúsculo dorado">
+        </button>
+        <button class="bg-thumb" data-bg="assets/images/portafolio/8717fee8-eb15-4fbb-b741-afc7dad0ca8c-copied-media~2.jpg" title="Fachada Shaker Bar">
+          <img src="assets/images/portafolio/8717fee8-eb15-4fbb-b741-afc7dad0ca8c-copied-media~2.jpg" alt="Shaker Bar exterior">
+        </button>
+        <button class="bg-thumb" data-bg="assets/images/portafolio/c5967a3a-7ada-482b-b11a-81e1b729ada7-copied-media~2.jpg" title="Barra Shaker Bar">
+          <img src="assets/images/portafolio/c5967a3a-7ada-482b-b11a-81e1b729ada7-copied-media~2.jpg" alt="Barra Shaker">
+        </button>
+        <button class="bg-thumb" data-bg="assets/images/portafolio/0745ce6b-2f33-48d9-8842-81f47b354ae7-copied-media~2.jpg" title="Bombilla Interior">
+          <img src="assets/images/portafolio/0745ce6b-2f33-48d9-8842-81f47b354ae7-copied-media~2.jpg" alt="Bombilla interior">
+        </button>
+        <button class="bg-thumb" data-bg="assets/images/portafolio/a019d15f-9e4d-4b0e-85df-9f90eb45669d-copied-media~2.jpg" title="Aves en el Horizonte">
+          <img src="assets/images/portafolio/a019d15f-9e4d-4b0e-85df-9f90eb45669d-copied-media~2.jpg" alt="Aves horizonte">
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA CLASIFICADA -->
+  <section class="section" id="archivo">
+    <div class="panel">
+      <div class="section-header">
+        <div>
+          <h2>Archivo Clasificado</h2>
+          <p>20 Fotografías · 16 Piezas de Diseño Gráfico · 6 Fondos Horizontales</p>
+        </div>
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all">Todo (36)</button>
+          <button class="filter-btn" data-filter="foto">Fotografía (20)</button>
+          <button class="filter-btn" data-filter="diseno">Diseño Gráfico (16)</button>
+          <button class="filter-btn" data-filter="horizontal">Horizontales (6)</button>
+        </div>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- SEPARADOR PANORÁMICO HORIZONTAL -->
+  <div class="horizon-break">
+    <div class="horizon-caption">
+      <span>Serie Atmósfera & Luz Natural</span>
+      <h3>Capturar lo que ocurre entre el ruido nocturno y el último destello del día.</h3>
+    </div>
+  </div>
+
+  <!-- SECCIÓN MANIFIESTO -->
+  <section class="section" id="manifiesto">
+    <div class="panel about-grid">
+      <img src="assets/images/portafolio/aee703f4-6ade-462d-9830-41c7840bd675-copied-media~2.jpg" alt="Thomas Daniel Zabala" class="about-portrait">
+      <div class="about-text">
+        <span class="tag-line">Producción Multimedia & Dirección Visual</span>
+        <h2>Estética Propia</h2>
+        <p>
+          Proyecto personal centrado en retratar espacios liminales, escenas nocturnas y personajes fuera del molde. Combino fotografía en 35mm y digital con composición gráfica de alto contraste, semitonos y textura fanzine.
+        </p>
+        <p>
+          Desarrollo de identidad visual, piezas promocionales para escena rock/underground , cartelería deportiva y narrativa cinematográfica desde Girardot, Cundinamarca.
+        </p>
+        <div class="specs">
+          <span class="spec-pill">Canon T3i · 18-55mm</span>
+          <span class="spec-pill">After Effects</span>
+          <span class="spec-pill">Photoshop · Lightroom</span>
+          <span class="spec-pill">Premiere · Audition</span>
+          <span class="spec-pill">Diseño Web & Multimedia</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    R.E.I.S // Thomas Daniel Zabala Chávez — Todos los derechos reservados · 2026
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">ESC / CERRAR</button>
+    <div class="lightbox-inner">
+      <img id="lightboxImg" src="" alt="">
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    const obras = [
+      // FOTOGRAFÍAS HORIZONTALES (6)
+      { file: "7e45b106-ef05-4881-b52b-f300e0d54d21-copied-media~2.jpg", title: "Atardecer Azulado y Carmesí", clase: "foto", orientacion: "horizontal", desc: "Fotografía · Panorámica Horizontal" },
+      { file: "ca788df3-ea43-4b48-9d56-53f098ed98f5-copied-media~2.jpg", title: "Horizonte Dorado", clase: "foto", orientacion: "horizontal", desc: "Fotografía · Panorámica Horizontal" },
+      { file: "8717fee8-eb15-4fbb-b741-afc7dad0ca8c-copied-media~2.jpg", title: "Fachada Nocturna Shaker Bar", clase: "foto", orientacion: "horizontal", desc: "Fotografía Nocturna · Horizontal" },
+      { file: "c5967a3a-7ada-482b-b11a-81e1b729ada7-copied-media~2.jpg", title: "Barra y Neones Shaker", clase: "foto", orientacion: "horizontal", desc: "Fotografía Documental · Horizontal" },
+      { file: "0745ce6b-2f33-48d9-8842-81f47b354ae7-copied-media~2.jpg", title: "Penumbra y Bombilla", clase: "foto", orientacion: "horizontal", desc: "Fotografía de Espacio · Horizontal" },
+      { file: "a019d15f-9e4d-4b0e-85df-9f90eb45669d-copied-media~2.jpg", title: "Bandada sobre la Cordillera", clase: "foto", orientacion: "horizontal", desc: "Fotografía · Horizontal" },
+
+      // DISEÑOS GRÁFICOS (16)
+      { file: "418d6141-8ee4-400e-9389-1d27dc041afe-copied-media~2.jpg", title: "R.E.I.S — Inadaptados", clase: "diseno", orientacion: "vertical", desc: "Diseño Gráfico · Identidad & Semitono" },
+      { file: "886b2afa-aff8-4d64-9823-ef886f1018fa-copied-media~2.jpg", title: "R.E.I.S — Arcano Coral", clase: "diseno", orientacion: "vertical", desc: "Diseño Editorial · Ilustración Duotono" },
+      { file: "4b385ff0-2568-4164-a4e5-f6672f9cca35-copied-media~2.jpg", title: "Javier Reyes — UFC Colombia", clase: "diseno", orientacion: "vertical", desc: "Diseño Gráfico · Cartel Deportivo" },
+      { file: "524aed5f-64e8-4ba0-bbeb-d3f52d2bb447-copied-media~2.jpg", title: "Muhammad Ali — The Greatest", clase: "diseno", orientacion: "vertical", desc: "Diseño Editorial · Tipografía" },
+      { file: "fe616c80-a954-4da3-88f2-b0a59093fea7-copied-media~2.jpg", title: "El Arte de no Vivir", clase: "diseno", orientacion: "cuadrada", desc: "Diseño Gráfico · Portada Promocional" },
+      { file: "Sin título-1_1.jpg", title: "Shaker — Punk High Contrast", clase: "diseno", orientacion: "vertical", desc: "Diseño Gráfico · Estética Fanzine" },
+      { file: "jgh.jpg", title: "Debí ir a Shaker", clase: "diseno", orientacion: "vertical", desc: "Diseño Editorial · Semitono B&N" },
+      { file: "a.jpg", title: "Shaker Bar — Riff Monocromo", clase: "diseno", orientacion: "vertical", desc: "Diseño Gráfico · Campaña Nocturna" },
+      { file: "b.jpg", title: "Shaker no duerme, tú tampoco", clase: "diseno", orientacion: "vertical", desc: "Diseño Gráfico · Collage Concierto" },
+      { file: "c.jpg", title: "Rock en Shaker", clase: "diseno", orientacion: "vertical", desc: "Diseño Gráfico · Tipografía & Grano" },
+      { file: "d.jpg", title: "Shaker — Repetición Coral", clase: "diseno", orientacion: "vertical", desc: "Diseño Gráfico · Afiche en Vivo" },
+      { file: "publicacion 1.jpg", title: "Shaker no te deja en la depre", clase: "diseno", orientacion: "vertical", desc: "Diseño Gráfico · Collage Grunge" },
+      { file: "publicacion 2.jpg", title: "@shakerbargirardot — Live B&N", clase: "diseno", orientacion: "vertical", desc: "Diseño Gráfico · Fotomontaje" },
+      { file: "publicacion 3.jpg", title: "Shaker Addicted", clase: "diseno", orientacion: "vertical", desc: "Diseño Gráfico · Collage Escenario" },
+      { file: "publicacion  4.jpg", title: "Bar Rock 2x1 Coctelería", clase: "diseno", orientacion: "vertical", desc: "Diseño Gráfico · Flyer Promocional" },
+      { file: "publicacion 5.jpg", title: "El ruido no incomoda (Menú QR)", clase: "diseno", orientacion: "vertical", desc: "Diseño Gráfico · Pieza Comercial" },
+
+      // FOTOGRAFÍAS VERTICALES / CUADRADAS (14)
+      { file: "167271e4-7fd7-4a1b-8d2c-1fcca9404dd6-copied-media~2.jpg", title: "Negativo Kodak 200-8", clase: "foto", orientacion: "vertical", desc: "Fotografía · Retrato 35mm" },
+      { file: "aee703f4-6ade-462d-9830-41c7840bd675-copied-media~2.jpg", title: "Autorretrato Flash Directo", clase: "foto", orientacion: "vertical", desc: "Fotografía · Retrato" },
+      { file: "28d2d1ce-b94f-4c6a-a14a-4f4210b304f4-copied-media~2.jpg", title: "Perfil en Pasillo", clase: "foto", orientacion: "vertical", desc: "Fotografía · Espacios Liminales" },
+      { file: "5d6eac67-e8f7-4b06-9f35-ad80a9aaee5f-copied-media~2.jpg", title: "Jornada Nocturna en Barra", clase: "foto", orientacion: "vertical", desc: "Fotografía · Documental" },
+      { file: "7a4e8cd4-56f9-4da5-afda-3e5629dabd57-copied-media~2.jpg", title: "Saco y Movimiento", clase: "foto", orientacion: "vertical", desc: "Fotografía · Monocromo" },
+      { file: "_MG_9470.jpg", title: "Trazo Luminoso 'S'", clase: "foto", orientacion: "vertical", desc: "Fotografía · Larga Exposición" },
+      { file: "bfda28ba-d47c-443b-b155-af1c88bb6406-copied-media~2.jpg", title: "Callejón Carmesí", clase: "foto", orientacion: "vertical", desc: "Fotografía · Urbana Nocturna" },
+      { file: "e85529fd-51ba-448f-b765-1cb10ec55ba7-copied-media~2.jpg", title: "Barrido Nocturno", clase: "foto", orientacion: "vertical", desc: "Fotografía · Movimiento Urbano" },
+      { file: "7e19439e-ed85-462b-ac1a-214c5e87b8e9-copied-media~2.jpg", title: "Bustos y Ladrillo", clase: "foto", orientacion: "vertical", desc: "Fotografía · Crónica Urbana" },
+      { file: "ed6adc3a-b380-494c-aa83-54b0abfaaeed-copied-media~2.jpg", title: "Monumento Girardot", clase: "foto", orientacion: "vertical", desc: "Fotografía · Detalle Urbano" },
+      { file: "348783b4-3d64-4b3c-adad-94b482f5331f-copied-media~2.jpg", title: "Vigilancia Natural", clase: "foto", orientacion: "cuadrada", desc: "Fotografía · Contraste Urbano" },
+      { file: "d3dd51fa-eef7-4e60-94b2-c53a332487e4-copied-media~2.jpg", title: "Vuelo Rasante", clase: "foto", orientacion: "vertical", desc: "Fotografía · Fauna Urbana" },
+      { file: "bdea77aa-f0ed-417c-b379-9ba31fac5eb9-copied-media~2.jpg", title: "Silueta al Crepúsculo", clase: "foto", orientacion: "vertical", desc: "Fotografía · Atmósfera" },
+      { file: "IMG_3324.jpg", title: "Última Luz en la Cancha", clase: "foto", orientacion: "vertical", desc: "Fotografía · Nocturna" }
+    ];
+
+    const basePath = "assets/images/portafolio/";
+    const grid = document.getElementById("galleryGrid");
+
+    // Renderizar tarjetas
+    obras.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.dataset.clase = item.clase;
+      card.dataset.orientacion = item.orientacion;
+
+      const badgeClass = item.clase === "foto" ? "badge-foto" : "badge-diseno";
+      const badgeLabel = item.clase === "foto" ? "Fotografía" : "Diseño";
+
+      card.innerHTML = `
+        <div class="card-img-wrap">
+          <span class="card-badge ${badgeClass}">${badgeLabel}</span>
+          <img src="${basePath}${item.file}" alt="${item.title}" loading="lazy">
+        </div>
+        <div class="card-info">
+          <div class="card-title">${item.title}</div>
+          <div class="card-meta">${item.desc}</div>
+        </div>
+      `;
+
+      card.addEventListener("click", () => {
+        document.getElementById("lightboxImg").src = `${basePath}${item.file}`;
+        document.getElementById("lightboxCaption").textContent = `${item.title} — ${item.desc}`;
+        document.getElementById("lightbox").classList.add("open");
+      });
+
+      grid.appendChild(card);
+    });
+
+    // Filtros de clase
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+
+        document.querySelectorAll(".card").forEach(card => {
+          if (filter === "all") {
+            card.classList.remove("hidden");
+          } else if (filter === "horizontal") {
+            card.classList.toggle("hidden", card.dataset.orientacion !== "horizontal");
+          } else {
+            card.classList.toggle("hidden", card.dataset.clase !== filter);
+          }
+        });
+      });
+    });
+
+    // Selector de fondos horizontales completos
+    const fullscreenBg = document.getElementById("fullscreenBg");
+    document.querySelectorAll(".bg-thumb").forEach(thumb => {
+      thumb.addEventListener("click", () => {
+        document.querySelectorAll(".bg-thumb").forEach(t => t.classList.remove("active"));
+        thumb.classList.add("active");
+        fullscreenBg.style.backgroundImage = `url('${thumb.dataset.bg}')`;
+      });
+    });
+
+    // Cerrar Lightbox
+    const lightbox = document.getElementById("lightbox");
+    document.getElementById("lightboxClose").addEventListener("click", () => lightbox.classList.remove("open"));
+    lightbox.addEventListener("click", e => {
+      if (e.target === lightbox) lightbox.classList.remove("open");
+    });
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") lightbox.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
